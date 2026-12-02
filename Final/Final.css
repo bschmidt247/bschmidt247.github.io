@@ -1,0 +1,213 @@
+ :root {
+            /* Color Palette - 5 Core Colors */
+            --color-primary: #1B2F33;     
+            --color-secondary: #941b05;   
+            --color-accent: #1b6504;      
+            --color-neutral: #47682C;     
+            --color-highlight: #b2f55b;  
+            
+            /* Derived Colors for Flexibility */
+            --color-background: color-mix(in srgb, var(--color-neutral) 10%, white);
+            --color-text-dark: var(--color-neutral);
+            --color-text-light: white;
+
+            /* Typography */
+            --font-primary: "Firjar", sans-serif;
+            --font-secondary: "Science Gothic", sans-serif;
+
+            /* Spacing System */
+            --spacing-xs: 0.25rem;
+            --spacing-sm: 0.5rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+            --spacing-xl: 2rem;
+
+            /* Border Radius */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+        }
+body {
+    height: 100vh;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: var(--color-background);
+    font-family: var(--font-primary);
+}
+
+/* ==========================
+   TOP INPUT AREA
+========================== */
+
+.top-section {
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+
+    padding: var(--spacing-md);
+
+    background-color: var(--color-primary);
+}
+
+/* Holds both controls together */
+
+.controls-container {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+/* Phone Number Display */
+
+.phone-display {
+    width: 350px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 var(--spacing-md);
+
+    background-color: var(--color-highlight);
+
+    border: 2px solid var(--color-secondary);
+    border-radius: var(--radius-md);
+
+    font-family: var(--font-secondary);
+    font-size: 1.5rem;
+    font-weight: 700;
+
+    color: var(--color-primary);
+}
+
+/* Dial Button */
+
+.dial-button {
+    width: 90px;
+    height: 55px;
+
+    border: none;
+    border-radius: var(--radius-md);
+
+    background-color: var(--color-accent);
+    color: var(--color-text-light);
+
+    font-family: var(--font-secondary);
+    font-weight: 700;
+    font-size: 1rem;
+
+    cursor: pointer;
+}
+
+.dial-button:hover {
+    transform: scale(1.05);
+
+    background-color: var(--color-neutral);
+}
+
+/* ==========================
+   DIVIDER
+========================== */
+
+.divider {
+    width: 100%;
+    height: 4px;
+
+    background-color: var(--color-secondary);
+}
+
+/* ==========================
+   BALL AREA
+========================== */
+
+.ball-area {
+    flex: 1;
+
+    position: relative;
+    overflow: hidden;
+
+    background-color: var(--color-primary);
+}
+
+/* ==========================
+   NUMBER BALLS
+========================== */
+
+.ball {
+    position: absolute;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: none;
+    border-radius: 50%;
+
+    color: var(--color-text-light);
+
+    font-family: var(--font-secondary);
+    font-weight: 800;
+    font-size: 1.8rem;
+
+    cursor: pointer;
+
+    transition:
+        width 0.3s ease,
+        height 0.3s ease,
+        transform 0.2s ease;
+}
+
+.ball:hover {
+    transform: scale(1.08);
+}
+
+/* ==========================
+   INDIVIDUAL BALL COLORS
+========================== */
+
+.ball1,
+.ball6 {
+    background-color: var(--color-secondary);
+}
+
+.ball2,
+.ball7 {
+    background-color: var(--color-accent);
+}
+
+.ball3,
+.ball8 {
+    background-color: var(--color-neutral);
+}
+
+.ball4,
+.ball9 {
+    background-color: var(--color-highlight);
+    color: var(--color-primary);
+}
+
+.ball5,
+.ball0 {
+    background-color: var(--color-secondary);
+}
+
+/* ==========================
+   STARTING SIZES
+========================== */
+
+.ball1 { top: 8%;  left: 8%;  width:70px;  height:70px; }
+.ball2 { top: 22%; left: 28%; width:85px;  height:85px; }
+.ball3 { top: 10%; left: 50%; width:95px;  height:95px; }
+.ball4 { top: 30%; left: 75%; width:75px;  height:75px; }
+
+.ball5 { top: 55%; left: 15%; width:110px; height:110px; }
+.ball6 { top: 65%; left: 40%; width:80px;  height:80px; }
+.ball7 { top: 75%; left: 70%; width:100px; height:100px; }
+
+.ball8 { top: 45%; left: 55%; width:90px;  height:90px; }
+.ball9 { top: 18%; left: 88%; width:85px;  height:85px; }
+
+.ball0 { top: 78%; left: 5%; width:120px; height:120px; }
