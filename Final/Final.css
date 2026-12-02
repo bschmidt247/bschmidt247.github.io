@@ -215,6 +215,8 @@ body {
    MOBILE (400px and under)
 ========================== */
 
+
+
 @media screen and (max-width: 400px) {
 
     .top-section {
@@ -304,4 +306,16 @@ body {
 
     .ball1 { top: 8%; left: 5%; }
     .ball2 { top: 20%; left: 32%; }
-    .ball3 { top: 8
+    .ball3 { top: 8%; left: 65%; }
+
+    .ball4 { top: 32%; left: 15%; }
+    .ball5 { top: 42%; left: 55%; }
+
+    .ball6 { top: 60%; left: 10%; }
+    .ball7 { top: 70%; left: 55%; }
+
+    .ball8 { top: 52%; left: 35%; }
+    .ball9 { top: 22%; left: 78%; }
+
+    .ball0 { top: 78%; left: 30%; }
+}
