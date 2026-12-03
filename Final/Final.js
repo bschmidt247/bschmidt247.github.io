@@ -36,3 +36,123 @@ dialButton.addEventListener('click', () => {
     display.textContent = 'Enter Number...';
 
 });
+ // Function to generate random number
+function random(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+// Ball class
+class Ball {
+    
+
+    constructor(x, y, velX, velY, color, size, number) {
+
+        this.x = x;
+        this.y = y;
+
+        this.velX = velX;
+        this.velY = velY;
+
+        this.color = color;
+
+        this.size = size;
+
+        this.number = number;
+    }
+
+    draw() {
+
+        ctx.beginPath();
+
+        ctx.fillStyle =
+            this.color;
+
+        ctx.arc(
+            this.x,
+            this.y,
+            this.size,
+            0,
+            2 * Math.PI
+        );
+
+        ctx.fill();
+
+        ctx.fillStyle = "white";
+
+        ctx.font =
+            `${this.size}px Science Gothic`;
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        ctx.fillText(
+            this.number,
+            this.x,
+            this.y
+        );
+
+    }
+    update() {
+        if (
+            this.x + this.size
+            >= width
+        ) {
+
+            this.velX =
+                -this.velX;
+        }
+
+        if (
+            this.x - this.size
+            <= 0
+        ) {
+
+            this.velX =
+                -this.velX;
+        }
+
+        if (
+            this.y + this.size
+            >= height
+        ) {
+
+            this.velY =
+                -this.velY;
+        }
+
+        if (
+            this.y - this.size
+            <= 0
+        ) {
+
+            this.velY =
+                -this.velY;
+        }
+
+        this.x += this.velX;
+        this.y += this.velY;
+    }
+    collisionDetect() {
+
+        for (const ball of balls) {
+            if (this !== ball) {
+                const dx = this.x - ball.x;
+                const dy = this.y - ball.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+
+                if (distance < this.size + ball.size) {
+                    const tempX = this.velX;
+                    const tempY = this.velY;
+                    this.velX = ball.velX;
+                    this.velY = ball.velY;
+                    ball.velX = tempX;
+                    ball.velY = tempY;
+                    this.size = random(25, 55);
+
+                    ball.size = random(25, 55);
+                }
+            }
+        }
+    }
+}
+
