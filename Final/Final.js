@@ -64,8 +64,7 @@ class Ball {
 
         ctx.beginPath();
 
-        ctx.fillStyle =
-            this.color;
+        ctx.fillStyle = this.color;
 
         ctx.arc(
             this.x,
@@ -85,50 +84,21 @@ class Ball {
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
 
-        ctx.fillText(
-            this.number,
-            this.x,
-            this.y
-        );
-
+        ctx.fillText(this.number, this.x, this.y);
     }
     update() {
-        if (
-            this.x + this.size
-            >= width
-        ) {
-
-            this.velX =
-                -this.velX;
+        if (this.x + this.size >= width) {
+            this.velX = -this.velX;
         }
-
-        if (
-            this.x - this.size
-            <= 0
-        ) {
-
-            this.velX =
-                -this.velX;
+        if (this.x - this.size <= 0) {
+            this.velX = -this.velX;
         }
-
-        if (
-            this.y + this.size
-            >= height
-        ) {
-
-            this.velY =
-                -this.velY;
+        if (this.y + this.size >= height) {
+            this.velY = -this.velY;
         }
-
-        if (
-            this.y - this.size
-            <= 0
-        ) {
-
-            this.velY =
-                -this.velY;
+        if (this.y - this.size <= 0) {
+            this.velY = -this.velY;
         }
-
         this.x += this.velX;
         this.y += this.velY;
     }
@@ -155,4 +125,77 @@ class Ball {
         }
     }
 }
+// create balls
+const balls = [];
+const colors = [
+    "#941b05",
+    "#1b6504",
+    "#47682C",
+    "#b2f55b",
+    "#1B2F33"
+];
+for (
+    let i = 0;
+    i <= 9;
+    i++
+) {
+let size = random(30, 50);
+let x;
+let y;
+let validPosition = false;
+    while (!validPosition) {
+        x = random(size, width - size);
+        y = random(size, height - size);
+        validPosition =true;
+        for (const ball of balls) {
+            const dx = x - ball.x;
+            const dy = y - ball.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            if (distance < size + ball.size + 30) {
+                validPosition = false;
+                break;
+            }
+        }
+    }
+    const ball =
+        new Ball(x, y, random(-4, 4) || 2, random(-4, 4) || -2,
+            colors[
+                i %
+                colors.length
+            ],
+            size,
+            i
+        );
+    balls.push(ball);
+}
+// Ball canvas click detection 
+canvas.addEventListener("click",event => {
+        const rect = canvas.getBoundingClientRect();
+        const mouseX = event.clientX - rect.left;
+        const mouseY = event.clientY - rect.top;
+        for (const ball of balls) {
+            const dx = mouseX - ball.x;
+            const dy = mouseY - ball.y;
+            const distance = Math.sqrt( dx * dx + dy * dy);
+            if (distance <= ball.size) {
+                if (display.textContent === "Enter Number...") {
+                    phoneNumber = '';
+                }
+                phoneNumber += ball.number;
+                display.textContent = phoneNumber;
+            }
+        }
+    }
+);
+// Loop for animation
+function loop() {
+    ctx.clearRect(0, 0, width, height);
+    for (const ball of balls) {
+        ball.draw();
+        ball.update();
+        ball.collisionDetect();
+    }
+    requestAnimationFrame(loop);
+}
+loop();
 
