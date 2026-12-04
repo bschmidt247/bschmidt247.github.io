@@ -37,23 +37,16 @@ class Ball {
 
         this.x = x;
         this.y = y;
-
         this.velX = velX;
         this.velY = velY;
-
         this.color = color;
-
         this.size = size;
-
         this.number = number;
     }
 
     draw() {
-
         ctx.beginPath();
-
         ctx.fillStyle = this.color;
-
         ctx.arc(
             this.x,
             this.y,
