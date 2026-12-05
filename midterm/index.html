@@ -10,7 +10,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Commissioner:wght@100..900&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="midterm.css">
     <style>
-.hero{
+.hero-banner{
+    position: relative;
+        background: linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)), url('assets/HomePhoto3.jpg');
+        background-size: cover;
+        background-position: center;
+        padding: var(--spacing-xl) 0;
+        margin-bottom: var(--spacing-xl);
+        border-radius: var(--radius-md);
+        text-align: center;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+.hero-title-box{
     min-height:60vh;
     display:flex;
     justify-content:center;
@@ -79,10 +90,11 @@
           <li><a href="rules.html">Rules &amp; Policies</a></li>
         </ul>
     </nav>
-
+    <header class="hero-banner">
     <section class="hero">
         <h1>BLOW.<br>THINGS.<br>UP.</h1>
     </section>
+    </header>
     <p class="body-text" style="padding: 50px; text-align: center;"><strong>The ATLAS BTU Lab is an inclusive community 
         makerspace facilitating projects at the 
         intersection of Art, Design, Engineering and Architecture.</strong></p>
