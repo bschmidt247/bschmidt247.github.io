@@ -9,25 +9,174 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Commissioner:wght@100..900&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="midterm.css">
+    <style>
+      .hero{
 
-    <style></style>
+    min-height:60vh;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+}
+
+.hero h1{
+
+    font-family:var(--font-primary);
+
+    font-size:clamp(3rem, 10vw, 8rem);
+
+    line-height:.9;
+}
+
+/* Desktop Card Layout */
+
+.home-grid{
+
+    width:90%;
+
+    max-width:1600px;
+
+    margin:auto;
+
+    padding-bottom:50px;
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:2rem;
+}
+
+/* Decorative Dividers */
+
+.home-card{
+    border-right:1px dashed #cccccc;
+    padding:1rem;
+}
+
+.home-card:last-child{
+
+    border-right:none;
+}
+
+.home-card img{
+
+    width:100%;
+
+    aspect-ratio:1/1;
+
+    object-fit:cover;
+}
+
+.home-card h2{
+
+    margin-top:1rem;
+    margin-bottom:.5rem;
+
+    color:var(--color-primary);
+}
+
+/* Mobile Layout */
+
+@media (max-width:900px){
+    .hero{
+        min-height:35vh;
+    }
+
+    .home-grid{
+        grid-template-columns:1fr;
+    }
+
+    .home-card{
+        border-right:none;
+        border-bottom:1px dashed #ccc;
+        padding-bottom:2rem;
+    }
+}
+    </style>
 </head>
 <body>
-    <header class="site-header">
-      <div class="container header-inner">
-  
+<!-- Navigation Bar -->
+    <nav class="nav-bar">
+      <div class="logo-section">
         <a class="brand" href="index.html">
           <img class="brand-logo" src="assets/btulogo.jpg" alt="logo">
           <span class="brand-name">ATLAS | BTU Lab</span>
         </a>
-
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="tools.html">Tools</a>
-        <a href="mischief.html">Mischief Makers</a>
-        <a href="rules.html">Rules &amp; Policies</a>
-
       </div>
-    </header>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="tools.html">Tools</a></li>
+          <li><a href="mischief.html">Mischief Makers</a></li>
+          <li><a href="rules.html">Rules &amp; Policies</a></li>
+        </ul>
+    </nav>
 
+    <section class="hero">
+        <h1>BLOW.<br>THINGS.<br>UP.</h1>
+    </section>
+    <p class="body-text" style="padding: 50px; text-align: center;"><strong>The ATLAS BTU Lab is an inclusive community 
+        makerspace facilitating projects at the 
+        intersection of Art, Design, Engineering and Architecture.</strong></p>
+    <p style="margin-bottom: 48px; padding-bottom: 24px; text-align: center;"><strong>It serves multiple functions as a general workspace, and workshop host. </strong></p>
+    <!--Home Cards -->
+    <section class="home-grid">
+    <article class="home-card">
+        <img src="assets/HomePhoto1.jpg" alt="Dr. Z and gang with snake">
+        <h2>WHO?</h2>
+        <ul>
+            <li><strong>Anyone* can gain access to BTU. Our goal is to provide the most diverse, inclusive environment for makers of all types in a highly experimental and productive space. </strong></li>
+            <li>*Due to increased campus security, we are currently unable to sponsor BuffOne Guest cards.</li>
+        </ul>
+    </article>
+
+    <article class="home-card">
+        <img src="assets/HomePhoto2.jpg" alt="girl with tool in hand">
+        <h2>HOW?</h2>
+        <ul>
+            <li><strong>New members attend a 20 minute general orientation covering community expectations, safety and equipment. </strong></li>
+        </ul>
+
+    </article>
+
+    <article class="home-card">
+
+        <img src="assets/HomePhoto3.jpg" alt="BTU hard at work">
+        <h2>WHEN?</h2>
+
+        <ul>
+            <li><strong>The orientation* schedule, and all scheduled events can be found on the BTU Calendar. </strong></li>
+        
+        </ul>
+    </article>
+    <article class="home-card">
+        <img src="assets/HomePhoto4.jpg" alt="cool project with light">
+
+
+        <h2>Uh..WHAT?</h2>
+        <ul>
+            <li><strong>Questions: email BTU Lab at <a href="mailto:atlasbtulab@gmail.com" class="link">atlasbtulab@gmail.com</a>.</strong></li>
+        </ul>
+    </article>
+    <article class="home-card">
+        <div class="map">
+              <iframe
+                title="Map showing the ATLAS Institute, University of Colorado Boulder, 1125 18th St, Boulder, CO"
+                src="https://maps-api-ssl.google.com/maps?hl=en-US&amp;ll=40.007575,-105.269933&amp;output=embed&amp;q=University+of+Colorado+Boulder,+320+UCB,+1125+18th+St,+Boulder,+CO+80309,+United+States+(ATLAS+Institute,+University+of+Colorado+Boulder)&amp;z=18"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        <h2>And, finally...WHERE?</h2>
+        <ul>
+            <li>Roser ATLAS Center</li>
+            <li>University of Colorado Boulder</li>
+            <li>1125 18th St. 320 UCB, Boulder, CO 80309-0320</li>
+        </ul>
+    </article>
+    </section>
 </body>
 </html>
