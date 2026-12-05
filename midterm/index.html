@@ -10,44 +10,29 @@
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Commissioner:wght@100..900&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="midterm.css">
     <style>
-      .hero{
-
+.hero{
     min-height:60vh;
-
     display:flex;
-
     justify-content:center;
     align-items:center;
-
     text-align:center;
 }
-
 .hero h1{
-
     font-family:var(--font-primary);
-
     font-size:clamp(3rem, 10vw, 8rem);
-
     line-height:.9;
 }
 
 /* Desktop Card Layout */
 
 .home-grid{
-
     width:90%;
-
     max-width:1600px;
-
     margin:auto;
-
     padding-bottom:50px;
-
     display:grid;
-
     grid-template-columns:
         repeat(4,1fr);
-
     gap:2rem;
 }
 
@@ -59,44 +44,23 @@
 }
 
 .home-card:last-child{
-
     border-right:none;
 }
 
 .home-card img{
-
     width:100%;
-
     aspect-ratio:1/1;
-
     object-fit:cover;
 }
 
 .home-card h2{
-
     margin-top:1rem;
     margin-bottom:.5rem;
-
     color:var(--color-primary);
 }
-
-/* Mobile Layout */
-
-@media (max-width:900px){
-    .hero{
-        min-height:35vh;
-    }
-
-    .home-grid{
-        grid-template-columns:1fr;
-    }
-
-    .home-card{
-        border-right:none;
-        border-bottom:1px dashed #ccc;
-        padding-bottom:2rem;
-    }
-}
+.insta {
+        width:60px;
+      }
     </style>
 </head>
 <body>
@@ -150,7 +114,6 @@
 
         <ul>
             <li><strong>The orientation* schedule, and all scheduled events can be found on the BTU Calendar. </strong></li>
-        
         </ul>
     </article>
     <article class="home-card">
@@ -178,5 +141,14 @@
         </ul>
     </article>
     </section>
+    
+    <a href="https://www.instagram.com/btulab_cu/" target="_blank" style="display: inline-block; color: inherit; text-decoration: none;">
+    <img class="insta" src="assets/instalogo.png" alt="insta logo"></a>
+
+    <section class="materials-section">
+          <h2>Materials: BTU LAB IS NOT A FREE SUPPLY STORE.</h2>
+          <p class="small-text">But there are many ways to barter, including displaying your work in BTU, tagging us in social media, offering workshops, volunteering to organize supplies, and more. If you need something, we ask that you give something in return.</p>
+    </section>
+
 </body>
 </html>
