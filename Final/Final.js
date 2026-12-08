@@ -22,6 +22,7 @@ dialButton.addEventListener('click', () => {
 
     phoneNumber = '';
     display.textContent = 'Enter Number...';
+    alert("Phone number dialed");
 
 });
  // Function to generate random number
@@ -42,6 +43,7 @@ class Ball {
         this.color = color;
         this.size = size;
         this.number = number;
+        this.hitCooldown = 0;
     }
 
     draw() {
@@ -69,16 +71,23 @@ class Ball {
     }
     update() {
         if (this.x + this.size >= width) {
+            this.x = width - this.size;
             this.velX = -this.velX;
         }
         if (this.x - this.size <= 0) {
+            this.x = this.size;
             this.velX = -this.velX;
         }
         if (this.y + this.size >= height) {
+            this.y = height - this.size;
             this.velY = -this.velY;
         }
         if (this.y - this.size <= 0) {
+            this.y = this.size;
             this.velY = -this.velY;
+        }
+        if (this.hitCooldown > 0) {
+        this.hitCooldown--;
         }
         this.x += this.velX;
         this.y += this.velY;
@@ -91,15 +100,28 @@ class Ball {
                 const dy = this.y - ball.y;
                 const distance = Math.sqrt(dx * dx + dy * dy);
 
-                if (distance < this.size + ball.size) {
+                if (distance < this.size + ball.size && this.hitCooldown === 0 && ball.hitCooldown === 0) {
                     const tempX = this.velX;
                     const tempY = this.velY;
                     this.velX = ball.velX;
                     this.velY = ball.velY;
                     ball.velX = tempX;
                     ball.velY = tempY;
-                    this.size = random(25, 55);
+                    this.hitCooldown = 10;
+                    ball.hitCooldown = 10;
+                    // Fix overlapping issue 
+                    const overlap = (this.size + ball.size) - distance;
 
+                    const nx = dx / distance;
+                    const ny = dy / distance;
+                    
+                    this.x += (nx * overlap) / 2;
+                    this.y += (ny * overlap) / 2;
+
+                    ball.x -= (nx * overlap) / 2;
+                    ball.y -= (ny * overlap) / 2;
+
+                    this.size = random(25, 55);
                     ball.size = random(25, 55);
                 }
             }
