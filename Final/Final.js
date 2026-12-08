@@ -15,7 +15,8 @@ const dialButton = document.getElementById('dialButton');
 
 
 let phoneNumber = '';
-
+// Ball powerup variable 
+let frozen = false;
 // Dial button
 
 dialButton.addEventListener('click', () => {
@@ -32,7 +33,6 @@ function random(min, max) {
 
 // Ball class
 class Ball {
-    
 
     constructor(x, y, velX, velY, color, size, number) {
 
@@ -70,6 +70,7 @@ class Ball {
         ctx.fillText(this.number, this.x, this.y);
     }
     update() {
+        if (frozen) {return;}
         if (this.x + this.size >= width) {
             this.x = width - this.size;
             this.velX = -this.velX;
@@ -128,6 +129,12 @@ class Ball {
         }
     }
 }
+ // Powerball class
+    class PowerBall extends Ball {
+    constructor(x, y, velX, velY, color, size) {
+        super(x, y, velX, velY, color, size, "★");
+    }
+}
 // create balls
 const balls = [];
 const colors = [
@@ -171,6 +178,17 @@ let validPosition = false;
         );
     balls.push(ball);
 }
+    // Add a powerball to the balls
+    const powerBall = new PowerBall(
+        random(60, width - 60),
+        random(60, height - 60),
+        random(-4, 4) || 2,
+        random(-4, 4) || -2,
+        "gold",
+        45
+    );
+balls.push(powerBall);
+
 // Ball canvas click detection 
 canvas.addEventListener("click",event => {
         const rect = canvas.getBoundingClientRect();
@@ -181,6 +199,21 @@ canvas.addEventListener("click",event => {
             const dy = mouseY - ball.y;
             const distance = Math.sqrt( dx * dx + dy * dy);
             if (distance <= ball.size) {
+                if (ball instanceof PowerBall) {
+                if (Math.random() < 0.5) {
+                frozen = true;
+                setTimeout(() => {
+                frozen = false;
+                }, 5000);
+                alert("Lucky! Balls frozen for 5 seconds.");
+            } 
+            else {
+            phoneNumber = '';
+            display.textContent = "Enter Number...";
+            alert("Oops! Number deleted.");
+        }
+        return;
+        }
                 if (display.textContent === "Enter Number...") {
                     phoneNumber = '';
                 }
