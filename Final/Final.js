@@ -56,7 +56,6 @@ class Ball {
             0,
             2 * Math.PI
         );
-
         ctx.fill();
 
         ctx.fillStyle = "white";
