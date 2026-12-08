@@ -129,7 +129,7 @@ body {
     position: relative;
     overflow: hidden;
 
-    background-color: var(--color-primary);
+    background-color: var(--color-background);
 }
 
 /* ==========================
